@@ -1,0 +1,38 @@
+<UserControl x:Class="POS.Presentation.Views.CustomerManagementView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:POS.Presentation.Views"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000">
+    <Grid>
+        <DataGrid ItemsSource="{Binding Customers}"
+                  SelectedItem="{Binding SelectedCustomer}"
+                  Style="{StaticResource MaterialDesignDataGrid}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  Margin="16">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Teléfono" Binding="{Binding Phone}" Width="*"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="16">
+            <Button Command="{Binding AddCustomerCommand}" Style="{StaticResource MaterialDesignFloatingActionMiniButton}" ToolTip="Añadir Cliente">
+                <materialDesign:PackIcon Kind="Add" />
+            </Button>
+            <Button Command="{Binding EditCustomerCommand}" Style="{StaticResource MaterialDesignFloatingActionMiniButton}" Margin="8,0,0,0" ToolTip="Editar Cliente">
+                <materialDesign:PackIcon Kind="Pencil" />
+            </Button>
+            <Button Command="{Binding DeleteCustomerCommand}" Style="{StaticResource MaterialDesignFloatingActionMiniButton}" Margin="8,0,0,0" ToolTip="Eliminar Cliente">
+                <materialDesign:PackIcon Kind="Delete" />
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

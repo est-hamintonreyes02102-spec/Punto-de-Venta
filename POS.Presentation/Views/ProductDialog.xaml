@@ -1,0 +1,36 @@
+<Window x:Class="POS.Presentation.Views.ProductDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:POS.Presentation.Views"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Detalles del Producto" Height="500" Width="400"
+        WindowStartupLocation="CenterOwner"
+        Style="{StaticResource MaterialDesignWindow}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{Binding Product.Id, StringFormat='Producto #{0}'}" FontSize="20" FontWeight="Bold"/>
+
+        <StackPanel Grid.Row="1" Margin="0,16,0,0">
+            <TextBox Text="{Binding Product.Name, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Nombre" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+            <TextBox Text="{Binding Product.Description, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Descripción" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,8,0,0"/>
+            <TextBox Text="{Binding Product.Brand, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Marca" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,8,0,0"/>
+            <TextBox Text="{Binding Product.PurchasePrice, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Precio de Compra" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,8,0,0"/>
+            <TextBox Text="{Binding Product.SalePrice, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Precio de Venta" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,8,0,0"/>
+            <TextBox Text="{Binding Product.Stock, UpdateSourceTrigger=PropertyChanged}" materialDesign:HintAssist.Hint="Existencias" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,8,0,0"/>
+            <CheckBox IsChecked="{Binding Product.IsActive}" Content="Activo" Margin="0,16,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Guardar" Command="{Binding SaveCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource MaterialDesignFlatButton}" Margin="0,0,8,0"/>
+            <Button Content="Cancelar" Command="{Binding CancelCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource MaterialDesignFlatButton}"/>
+        </StackPanel>
+    </Grid>
+</Window>

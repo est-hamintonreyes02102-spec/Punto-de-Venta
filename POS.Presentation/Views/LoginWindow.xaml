@@ -1,0 +1,30 @@
+<Window x:Class="POS.Presentation.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Inicio de Sesión" Height="400" Width="350"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+    <materialDesign:Card UniformCornerRadius="10" Padding="20">
+        <StackPanel>
+            <materialDesign:PackIcon Kind="AccountCircle" Width="50" Height="50" HorizontalAlignment="Center" Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+            <TextBlock Text="INICIAR SESIÓN" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Margin="0,10,0,20"/>
+
+            <TextBox x:Name="UsernameTextBox"
+                     materialDesign:HintAssist.Hint="Nombre de Usuario"
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                     Margin="0,10"/>
+
+            <PasswordBox x:Name="PasswordBox"
+                         materialDesign:HintAssist.Hint="Contraseña"
+                         Style="{StaticResource MaterialDesignFloatingHintPasswordBox}"
+                         Margin="0,10"/>
+
+            <Button Content="Iniciar Sesión"
+                    Click="LoginButton_Click"
+                    Style="{StaticResource MaterialDesignRaisedButton}"
+                    Margin="0,20"
+                    IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"/>
+        </StackPanel>
+    </materialDesign:Card>
+</Window>
