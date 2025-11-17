@@ -1,0 +1,39 @@
+<UserControl x:Class="POS.Presentation.Views.SupplierManagementView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:POS.Presentation.Views"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000">
+    <Grid>
+        <DataGrid ItemsSource="{Binding Suppliers}"
+                  SelectedItem="{Binding SelectedSupplier}"
+                  Style="{StaticResource MaterialDesignDataGrid}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  Margin="16">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Contacto" Binding="{Binding ContactName}" Width="*"/>
+                <DataGridTextColumn Header="Teléfono" Binding="{Binding Phone}" Width="*"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="16">
+            <Button Command="{Binding AddSupplierCommand}" Style="{StaticResource MaterialDesignFloatingActionMiniButton}" ToolTip="Añadir Proveedor">
+                <materialDesign:PackIcon Kind="Add" />
+            </Button>
+            <Button Command="{Binding EditSupplierCommand}" Style="{StaticResource MaterialDesignFloatingActionMiniButton}" Margin="8,0,0,0" ToolTip="Editar Proveedor">
+                <materialDesign:PackIcon Kind="Pencil" />
+            </Button>
+            <Button Command="{Binding DeleteSupplierCommand}" Style="{StaticResource MaterialDesignFloatingActionMiniButton}" Margin="8,0,0,0" ToolTip="Eliminar Proveedor">
+                <materialDesign:PackIcon Kind="Delete" />
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>
